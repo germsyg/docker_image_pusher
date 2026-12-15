@@ -42,6 +42,23 @@ jobs:
     - name: Restart docker
       run: sudo service docker restart
 
+    - name: Check disk space
+      run: |
+        echo "========== 磁盘空间 =========="
+        df -hT
+    
+        echo "========== inode 使用情况 =========="
+        df -ih
+    
+        echo "========== Docker 数据目录 =========="
+        docker info --format 'DockerRootDir: {{.DockerRootDir}}'
+    
+        echo "========== Docker 挂载情况 =========="
+        findmnt /var/lib/docker || true
+    
+        echo "========== Docker 磁盘使用 =========="
+        docker system df
+
     - name: Free up disk space complete
       run: |
         echo "Free up disk space complete"
