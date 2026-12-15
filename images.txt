@@ -1,5 +1,6 @@
 # 1236k
-nvidia/cuda:13.5.1-cudnn-devel-ubuntu24.04
+ubuntu:24.04
+#nvidia/cuda:13.5.1-cudnn-devel-ubuntu24.04
 #ghcr.io/open-webui/open-webui:main
 #node:24-alpine
 #hyperf/hyperf:7.4-alpine-v3.11-swoole
